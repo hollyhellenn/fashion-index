@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fashion Map</title>
+  <meta name="description" content="An interactive way to explore fashion history through world history, art and culture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=DM+Mono&family=Jost:wght@300;400&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="wordmark" href="index.html">Fashion Map</a>
+    <span class="label">An archive of fashion &amp; history</span>
+  </header>
+
+  <!-- Editorial image strip (placeholders for now) -->
+  <section class="hero-collage" aria-label="Editorial images">
+    <div class="ph"><span>Editorial image</span></div>
+    <div class="ph"><span>Archival photo</span></div>
+    <div class="ph"><span>Detail</span></div>
+    <div class="ph"><span>Editorial image</span></div>
+    <div class="ph"><span>Portrait</span></div>
+    <div class="ph"><span>Runway</span></div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="intro">
+    <h1>Fashion Map</h1>
+    <p>An interactive way to explore fashion history — and the world that shaped it.</p>
+  </section>
+
+  <!-- Timeline carousel. Cards are filled in from assets/js/periods.js -->
+  <section class="carousel" id="timeline" data-start="3" data-wheel aria-label="Timeline of periods">
+    <button class="carousel-btn prev" aria-label="Previous period">←</button>
+    <div class="carousel-track" tabindex="0"></div>
+    <button class="carousel-btn next" aria-label="Next period">→</button>
+    <div class="progress"><i></i></div>
+  </section>
+
+  <section class="selected" aria-live="polite">
+    <p class="label hint">Scroll to select a period</p>
+    <a class="btn" id="explore" href="#">Explore</a>
+  </section>
+
+  <script src="assets/js/periods.js"></script>
+  <script>
+    // Build one card per period.
+    const timeline = document.getElementById("timeline");
+    const track = timeline.querySelector(".carousel-track");
+    const explore = document.getElementById("explore");
+
+    track.innerHTML = PERIODS.map((p) => `
+      <a class="card${p.href ? "" : " is-soon"}" ${p.href ? `href="${p.href}"` : ""} draggable="false">
+        <div class="ph"><span>${p.image}</span></div>
+        <div class="card-meta">
+          <span class="label">${p.dates}</span>
+          <strong>${p.title}</strong>
+        </div>
+      </a>`).join("");
+
+    // Update the button under the carousel when the centred card changes.
+    timeline.addEventListener("carousel:change", (e) => {
+      const p = PERIODS[e.detail.index];
+      if (p.href) {
+        explore.textContent = `Explore ${p.dates} →`;
+        explore.href = p.href;
+        explore.classList.remove("is-disabled");
+      } else {
+        explore.textContent = `${p.dates} · Coming soon`;
+        explore.removeAttribute("href");
+        explore.classList.add("is-disabled");
+      }
+    });
+  </script>
+  <script src="assets/js/carousel.js"></script>
+</body>
+</html>
