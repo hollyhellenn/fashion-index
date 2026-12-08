@@ -1,3 +1,3 @@
-# Fashion Knowledge
+# Fashion Index
 
 A website about fashion knowledge.
